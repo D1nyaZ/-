@@ -1,0 +1,41 @@
+name: KotoBank
+
+options:
+  bundleIdPrefix: app.kotobank
+  deploymentTarget:
+    iOS: "15.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    PRODUCT_BUNDLE_IDENTIFIER: app.kotobank.mobile
+    CODE_SIGN_STYLE: Automatic
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+targets:
+  KotoBank:
+    type: application
+    platform: iOS
+    sources:
+      - path: KotoBank
+        excludes:
+          - Info.plist
+          - Assets.xcassets
+    resources:
+      - path: KotoBank/Assets.xcassets
+    info:
+      path: KotoBank/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: "КотоБанк"
+        INFOPLIST_KEY_CFBundleDisplayName: "КотоБанк"
+
+schemes:
+  KotoBank:
+    build:
+      targets:
+        KotoBank: all
+    run:
+      config: Debug
+    archive:
+      config: Release
